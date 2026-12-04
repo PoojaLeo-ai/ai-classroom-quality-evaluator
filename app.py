@@ -70,6 +70,7 @@ def load_whisper(model_name):
     )
 
 
+
 def transcribe_audio(audio_path, model_name):
     model = load_whisper(model_name)
 
@@ -80,7 +81,8 @@ def transcribe_audio(audio_path, model_name):
         sample_rate = audio.getframerate()
         channels = audio.getnchannels()
         sample_width = audio.getsampwidth()
-        chunk_size = sample_rate * 5  # Process 5 seconds at a time
+
+        chunk_size = sample_rate * 10
         offset = 0
 
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -88,6 +90,7 @@ def transcribe_audio(audio_path, model_name):
 
             while True:
                 frames = audio.readframes(chunk_size)
+
                 if not frames:
                     break
 
@@ -104,23 +107,38 @@ def transcribe_audio(audio_path, model_name):
                 segments, info = model.transcribe(
                     chunk_path,
                     beam_size=1,
-                    vad_filter=False
+                    best_of=1,
+                    vad_filter=True,
+                    condition_on_previous_text=False
                 )
+
+                chunk_transcript = []
 
                 for segment in segments:
                     text = segment.text.strip()
+
                     if text:
+                        chunk_transcript.append(text)
                         transcript.append(text)
+
                         timestamps.append({
                             "start": round(offset + segment.start, 1),
                             "end": round(offset + segment.end, 1),
                             "text": text
                         })
 
-                offset += len(frames) / (sample_rate * channels * sample_width)
+                offset += len(frames) / (
+                    sample_rate * channels * sample_width
+                )
+
                 chunk_number += 1
 
     return " ".join(transcript), timestamps
+
+transcript, timestamps = transcribe_audio(
+    audio_path,
+    model_size
+)
 
 
 # ---------------- AUDIO METRICS ----------------
