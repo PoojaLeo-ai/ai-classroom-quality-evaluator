@@ -1,4 +1,5 @@
 streamlit
 opencv-python-headless
 faster-whisper
-numpy<2
+numpy
+av==18.1.0
