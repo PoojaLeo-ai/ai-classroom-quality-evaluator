@@ -135,11 +135,6 @@ def transcribe_audio(audio_path, model_name):
 
     return " ".join(transcript), timestamps
 
-transcript, timestamps = transcribe_audio(
-    audio_path,
-    model_size
-)
-
 
 # ---------------- AUDIO METRICS ----------------
 
