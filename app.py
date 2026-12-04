@@ -1,6 +1,3 @@
-import shutil
-import streamlit as st
-
 st.write("FFmpeg path:", shutil.which("ffmpeg"))
 import streamlit as st
 import cv2
@@ -11,6 +8,7 @@ import os
 import re
 import wave
 import numpy as np
+import shutil
 from faster_whisper import WhisperModel
 
 st.set_page_config(
@@ -32,7 +30,7 @@ model_size = st.sidebar.selectbox(
 )
 
 st.sidebar.info(
-    "Recordings are processed locally. "
+    "Recordings are processed. "
     "No external API is used."
 )
 
