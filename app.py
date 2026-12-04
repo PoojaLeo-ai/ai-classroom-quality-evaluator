@@ -1,4 +1,7 @@
+import shutil
+import streamlit as st
 
+st.write("FFmpeg path:", shutil.which("ffmpeg"))
 import streamlit as st
 import cv2
 import traceback
