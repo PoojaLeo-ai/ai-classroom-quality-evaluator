@@ -1,0 +1,5 @@
+
+streamlit
+faster-whisper
+opencv-python-headless
+numpy
